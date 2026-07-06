@@ -1,0 +1,63 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+.turbo/
+.vercel/
+out/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test and browser artifacts
+playwright-report/
+test-results/
+
+# Local runtime data
+data/raw/
+data/processed/
+data/uploads/
+data/minio/
+data/postgres/
+data/redis/
+data/tmp/
+
+# Generated artifacts and logs
+artifacts/
+generated/
+logs/
+*.log
+tmp/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp

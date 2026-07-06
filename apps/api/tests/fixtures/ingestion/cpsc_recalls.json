@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "RecallID": 100001,
+      "RecallNumber": "24-001",
+      "RecallDate": "2024-03-14",
+      "Title": "Contoso Recalls Electric Scooters Due to Fire Hazard",
+      "Description": "The lithium-ion battery pack can overheat while charging.",
+      "URL": "https://www.cpsc.gov/Recalls/2024/contoso-electric-scooters-fire-hazard",
+      "Products": [
+        {
+          "Name": "VoltSwift Electric Scooter",
+          "Description": "Black and silver folding electric scooter",
+          "Model": "VS-20"
+        }
+      ],
+      "Hazards": [
+        {
+          "Name": "Fire",
+          "Description": "The battery pack can overheat and catch fire."
+        }
+      ],
+      "Remedies": [
+        {
+          "Name": "Refund",
+          "Description": "Consumers should stop using the scooter and contact Contoso for a refund."
+        }
+      ],
+      "Manufacturers": [
+        {
+          "Name": "Contoso Mobility Co.",
+          "CompanyID": "m-123"
+        }
+      ]
+    },
+    {
+      "RecallID": 100002,
+      "RecallNumber": "24-002",
+      "RecallDate": "2024-04-05",
+      "Title": "Fabrikam Recalls Children's Helmets Due to Risk of Head Injury",
+      "Description": "The helmets can fail to protect children in a crash.",
+      "URL": "https://www.cpsc.gov/Recalls/2024/fabrikam-childrens-helmets",
+      "Products": [
+        {
+          "Name": "Fabrikam Junior Bike Helmet",
+          "Description": "Children's bicycle helmet",
+          "Model": "JH-7"
+        }
+      ],
+      "Hazards": [
+        {
+          "Name": "Injury",
+          "Description": "The helmets can fail impact requirements."
+        }
+      ],
+      "Remedies": [
+        {
+          "Name": "Replace",
+          "Description": "Consumers should request a free replacement helmet."
+        }
+      ],
+      "Manufacturers": [
+        {
+          "Name": "Fabrikam Safety Products",
+          "CompanyID": "m-456"
+        }
+      ]
+    }
+  ]
+}

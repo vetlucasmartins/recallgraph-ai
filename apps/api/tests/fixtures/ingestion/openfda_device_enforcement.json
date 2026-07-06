@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "disclaimer": "Fixture derived from public openFDA enforcement field names.",
+    "results": {
+      "skip": 0,
+      "limit": 2,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "status": "Ongoing",
+      "city": "Boston",
+      "state": "MA",
+      "country": "United States",
+      "classification": "Class II",
+      "product_type": "Devices",
+      "event_id": "94567",
+      "recalling_firm": "Acme Medical Devices LLC",
+      "address_1": "100 Main Street",
+      "postal_code": "02110",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "initial_firm_notification": "Letter",
+      "distribution_pattern": "Nationwide",
+      "recall_number": "Z-1234-2024",
+      "product_description": "Acme infusion pump model IP-100",
+      "product_quantity": "1,250 units",
+      "reason_for_recall": "Battery overheating may interrupt therapy.",
+      "recall_initiation_date": "20240115",
+      "report_date": "20240131",
+      "code_info": "Lot A123"
+    },
+    {
+      "status": "Terminated",
+      "city": "Raleigh",
+      "state": "NC",
+      "country": "United States",
+      "classification": "Class III",
+      "product_type": "Devices",
+      "event_id": "94568",
+      "recalling_firm": "Northstar Diagnostics Inc.",
+      "distribution_pattern": "Regional",
+      "recall_number": "Z-1235-2024",
+      "product_description": "Northstar glucose test strip control solution",
+      "reason_for_recall": "Labeling may omit storage temperature range.",
+      "recall_initiation_date": "20240201",
+      "report_date": "20240216",
+      "code_info": "Lots B200-B230"
+    }
+  ]
+}

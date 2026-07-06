@@ -1,0 +1,4 @@
+{"case_id":"entity-alias-001","raw_name":"ACME Medical Devices, L.L.C.","expected_entity_id":"company-acme-devices","expected_match":true,"min_score":1.0,"notes":"punctuation, casing, and legal suffix normalization"}
+{"case_id":"entity-alias-002","raw_name":"Beta-Battery Corp.","expected_entity_id":"company-beta-battery","expected_match":true,"min_score":1.0,"notes":"hyphenated alias should resolve to corporation canonical name"}
+{"case_id":"entity-alias-003","raw_name":"Acme Medical Device Repair","expected_entity_id":"company-acme-repair","expected_match":true,"min_score":0.85,"notes":"similar but distinct entity should not collapse into Acme Medical Devices"}
+{"case_id":"entity-alias-004","raw_name":"Unknown Safety Products","expected_entity_id":null,"expected_match":false,"min_score":0.0,"notes":"unknown entity should remain unresolved"}

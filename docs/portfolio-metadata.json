@@ -1,0 +1,84 @@
+{
+  "demo_seed": {
+    "command": "docker compose run --rm api python -m recallgraph_api.demo.seed --reset-local-demo-data",
+    "demo_document": "apps/api/tests/fixtures/documents/sample_recall_notice.pdf",
+    "demo_questions": [
+      "What was the battery overheating hazard?",
+      "What changed for the battery overheating issue?"
+    ],
+    "seeded_source_systems": [
+      "cpsc",
+      "openfda",
+      "upload"
+    ]
+  },
+  "eval_fixtures": {
+    "case_count": 23,
+    "file_count": 7,
+    "files": {
+      "agent_trajectories.v1.jsonl": {
+        "case_count": 3
+      },
+      "data_source_parsing.v1.jsonl": {
+        "case_count": 2
+      },
+      "entity_resolution.v1.jsonl": {
+        "case_count": 4
+      },
+      "prompt_injection_citations.v1.jsonl": {
+        "case_count": 2
+      },
+      "rag_questions.v1.jsonl": {
+        "case_count": 6
+      },
+      "retrieval_citation_smoke.v1.jsonl": {
+        "case_count": 4
+      },
+      "risk_scoring.v1.jsonl": {
+        "case_count": 2
+      }
+    }
+  },
+  "implemented_source_systems": [
+    "cpsc",
+    "openfda",
+    "sec_edgar",
+    "upload"
+  ],
+  "ingestion_fixtures": {
+    "cpsc_recalls.json": {
+      "record_count": 2,
+      "source_system": "cpsc"
+    },
+    "openfda_device_enforcement.json": {
+      "record_count": 2,
+      "source_system": "openfda"
+    },
+    "sec_company_submissions.json": {
+      "record_count": 2,
+      "source_system": "sec_edgar"
+    }
+  },
+  "schema_version": "portfolio-metadata.v1",
+  "scope": "deterministic local portfolio facts only",
+  "trace_operations": {
+    "count": 15,
+    "names": [
+      "api.rag.answer",
+      "api.risk_investigation",
+      "ingestion.parse",
+      "entity_resolution.resolve",
+      "risk.scoring",
+      "eval.fixture.validate",
+      "retrieval.search",
+      "retrieval.hybrid",
+      "retrieval.vector_search",
+      "retrieval.lexical_search",
+      "retrieval.hybrid_fusion",
+      "retrieval.rerank",
+      "citation.audit",
+      "rag.answer",
+      "risk_investigation.workflow"
+    ]
+  }
+}

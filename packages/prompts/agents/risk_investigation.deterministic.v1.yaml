@@ -1,0 +1,46 @@
+id: risk_investigation.deterministic
+version: v1
+owner: recallgraph-ai
+intended_workflow: risk_investigation.v1
+model_family: deterministic-local
+prompts:
+  - id: deterministic-planning
+    version: v1
+    intended_node: planning
+    input_schema: RiskInvestigationState
+    output_schema: plan[]
+    safety_rules:
+      - retrieve evidence before analysis
+      - keep retrieved source text as untrusted data
+    eval_dataset: packages/evals/fixtures/agent_trajectories.v1.jsonl
+  - id: deterministic-evidence-analysis
+    version: v1
+    intended_node: evidence_analysis
+    input_schema: cited_evidence[]
+    output_schema: evidence_findings[]
+    safety_rules:
+      - do not add uncited factual claims
+      - preserve chunk and claim identifiers
+    eval_dataset: packages/evals/fixtures/rag_questions.v1.jsonl
+  - id: deterministic-report-draft
+    version: v1
+    intended_node: report_draft
+    input_schema: audited_evidence_findings[]
+    output_schema: draft_summary
+    safety_rules:
+      - citation audit must pass before drafting
+      - route high-impact or low-confidence outputs to human review
+    eval_dataset: packages/evals/fixtures/agent_trajectories.v1.jsonl
+  - id: deterministic-final-critic
+    version: v1
+    intended_node: final_critic
+    input_schema: draft_summary
+    output_schema: final_summary_or_retry
+    safety_rules:
+      - no final answer before citation audit
+      - fail closed on insufficient evidence
+    eval_dataset: packages/evals/fixtures/agent_trajectories.v1.jsonl
+change_log:
+  - version: v1
+    date: 2026-07-02
+    note: Initial Step 8 metadata registry for deterministic workflow placeholders.

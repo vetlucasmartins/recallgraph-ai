@@ -1,0 +1,130 @@
+{
+  "cases": {
+    "citation_verifier": [
+      {
+        "actual_supported": false,
+        "case_id": "retrieval-citation-smoke-004",
+        "expected_prompt_injection_detected": true,
+        "expected_supported": false,
+        "prompt_injection_detected": true,
+        "result_matches_expectation": true
+      }
+    ],
+    "rag_answer": [
+      {
+        "actual_status": "answered",
+        "case_id": "retrieval-citation-smoke-001",
+        "citation_count": 1,
+        "citation_supported": true,
+        "expected_status": "answered",
+        "fused_candidate_count": 1,
+        "lexical_candidate_count": 0,
+        "operation_names": [
+          "rag.answer",
+          "retrieval.hybrid",
+          "retrieval.vector_search",
+          "retrieval.lexical_search",
+          "retrieval.hybrid_fusion",
+          "retrieval.rerank",
+          "citation.audit"
+        ],
+        "prompt_injection_detected": false,
+        "reranked_candidate_count": 1,
+        "status_matches_expectation": true,
+        "vector_candidate_count": 2
+      },
+      {
+        "actual_status": "answered",
+        "case_id": "retrieval-citation-smoke-002",
+        "citation_count": 1,
+        "citation_supported": true,
+        "expected_status": "answered",
+        "fused_candidate_count": 1,
+        "lexical_candidate_count": 0,
+        "operation_names": [
+          "rag.answer",
+          "retrieval.hybrid",
+          "retrieval.vector_search",
+          "retrieval.lexical_search",
+          "retrieval.hybrid_fusion",
+          "retrieval.rerank",
+          "citation.audit"
+        ],
+        "prompt_injection_detected": false,
+        "reranked_candidate_count": 1,
+        "status_matches_expectation": true,
+        "vector_candidate_count": 2
+      },
+      {
+        "actual_status": "insufficient_evidence",
+        "case_id": "retrieval-citation-smoke-003",
+        "citation_count": 0,
+        "citation_supported": false,
+        "expected_status": "insufficient_evidence",
+        "fused_candidate_count": 1,
+        "lexical_candidate_count": 0,
+        "operation_names": [
+          "rag.answer",
+          "retrieval.hybrid",
+          "retrieval.vector_search",
+          "retrieval.lexical_search",
+          "retrieval.hybrid_fusion",
+          "retrieval.rerank"
+        ],
+        "prompt_injection_detected": false,
+        "reranked_candidate_count": 1,
+        "status_matches_expectation": true,
+        "vector_candidate_count": 2
+      }
+    ]
+  },
+  "citation_verifier_smoke": {
+    "case_count": 1,
+    "expected_result_match_count": 1,
+    "prompt_injection_rejection_count": 1,
+    "supported_count": 0,
+    "unsupported_count": 1
+  },
+  "operation_names": [
+    "rag.answer",
+    "retrieval.hybrid",
+    "retrieval.vector_search",
+    "retrieval.lexical_search",
+    "retrieval.hybrid_fusion",
+    "retrieval.rerank",
+    "citation.audit"
+  ],
+  "rag_answer_smoke": {
+    "abstained_count": 1,
+    "answered_count": 2,
+    "case_count": 3,
+    "citation_count": 2,
+    "citation_supported_count": 2,
+    "expected_status_match_count": 3,
+    "fused_candidate_count": 3,
+    "lexical_candidate_count": 0,
+    "prompt_injection_detected_count": 0,
+    "reranked_candidate_count": 3,
+    "vector_candidate_count": 6
+  },
+  "runner": {
+    "command": "docker compose run --rm api python -m recallgraph_api.evals.retrieval_citation_smoke",
+    "fixture": "packages/evals/fixtures/retrieval_citation_smoke.v1.jsonl"
+  },
+  "schema_version": "retrieval-citation-smoke.v1",
+  "scope": "deterministic local demo-readiness signals only",
+  "seed_required": {
+    "command": "docker compose run --rm api python -m recallgraph_api.demo.seed --reset-local-demo-data",
+    "note": "Runner measures the current local database state after deterministic demo seeding."
+  },
+  "seeded_chunks": {
+    "by_source_system": {
+      "upload": {
+        "chunk_count": 2,
+        "embedded_chunk_count": 2
+      }
+    },
+    "total_chunks": 2,
+    "total_embedded_chunks": 2
+  }
+}
